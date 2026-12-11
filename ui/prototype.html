@@ -229,10 +229,6 @@
   .kv-table td:first-child { color: var(--muted); width: 62%; }
   .kv-table td:last-child { text-align: right; white-space: nowrap; }
 
-  .bar-row { display: grid; grid-template-columns: 150px 1fr 52px; gap: 10px; align-items: center; padding: 3px 8px; }
-  .bar { height: 8px; background: #e6e3db; border: 1px solid #c9c4b9; }
-  .bar i { display: block; height: 100%; background: #6f93b8; }
-  .bar-row .pct { text-align: right; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
   .hint { padding: 6px 8px; color: var(--muted); font-size: 11.5px; }
 
   .link {
@@ -565,7 +561,7 @@
     [3, "Контроль гирокомпасирования", "выполнен", "7 мин 58 с", "ok"],
     [4, "Переход в навигацию", "выполнен", "1,1 с", "ok"],
     [5, "Снятие навигационных параметров", "расхождение", "16:45:02", "bad"],
-    [6, "Формирование протокола", "остановлен", "—", "muted"]
+    [6, "Формирование протокола", "остановлен", "нет", "muted"]
   ];
 
   const events = [
@@ -661,7 +657,7 @@
         <td class="num">${row[0]}</td>
         <td>${row[1]}</td>
         <td>${row[0] === "mode" ? "слово" : "число"}</td>
-        <td class="num right">${row[0] === "mode" ? "—" : (row[0] === "alt" ? "0,2 м" : "0,001")}</td>
+        <td class="num right">${row[0] === "mode" ? "нет" : (row[0] === "alt" ? "0,2 м" : "0,001")}</td>
       </tr>`).join("");
   }
 
