@@ -8,9 +8,8 @@ import cv2
 import numpy as np
 
 from cv.io_utils import imread, imwrite
+from cv.panel import DISPLAY_QUAD, PANEL_SIZE
 
-PANEL_SIZE = (779, 323)
-DISPLAY_QUAD = np.float32([[132, 50], [582, 50], [582, 176], [132, 176]])
 FRAME_SIZE = (960, 540)
 
 

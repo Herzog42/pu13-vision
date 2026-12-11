@@ -113,11 +113,22 @@ def locate(image: Path) -> int:
     return run("scripts/run_locate.py", str(image), "--out", str(ROOT / "data" / "out"))
 
 
+def video(source: str, limit: int, every: int) -> int:
+    line(f"Разбор видео: {source}")
+    return run("scripts/run_video.py", source, "--limit", str(limit), "--every", str(every))
+
+
+def demo(limit: int, fps: float) -> int:
+    line("Сборка демонстрационного видео")
+    return run("scripts/make_demo_video.py", "--limit", str(limit), "--fps", str(fps))
+
+
 def all_stages(count: int, seed: int) -> int:
     steps = [
         ("prepare", lambda: prepare()),
         ("synthetic", lambda: synthetic(count, seed)),
         ("evaluate", lambda: evaluate()),
+        ("demo", lambda: demo(80, 10.0)),
     ]
     for name, step in steps:
         code = step()
@@ -127,6 +138,7 @@ def all_stages(count: int, seed: int) -> int:
     line("Готово")
     print("Отчёт: data/reports/locate.json")
     print("Результаты разбора: data/out")
+    print("Видео для проверки: data/out/demo_pu13.mp4")
     return 0
 
 
@@ -147,6 +159,15 @@ def main() -> int:
     p_loc = sub.add_parser("locate", help="разобрать один кадр")
     p_loc.add_argument("image", type=Path)
 
+    p_vid = sub.add_parser("video", help="разобрать видеофайл или камеру")
+    p_vid.add_argument("source", help="0 для камеры или путь к видео")
+    p_vid.add_argument("--limit", type=int, default=0)
+    p_vid.add_argument("--every", type=int, default=1)
+
+    p_demo = sub.add_parser("demo", help="собрать видео из синтетических кадров")
+    p_demo.add_argument("--limit", type=int, default=80)
+    p_demo.add_argument("--fps", type=float, default=10.0)
+
     p_all = sub.add_parser("all", help="пройти все этапы подряд")
     p_all.add_argument("--count", type=int, default=10)
     p_all.add_argument("--seed", type=int, default=13)
@@ -162,6 +183,10 @@ def main() -> int:
         return evaluate()
     if args.command == "locate":
         return locate(args.image)
+    if args.command == "video":
+        return video(args.source, args.limit, args.every)
+    if args.command == "demo":
+        return demo(args.limit, args.fps)
     if args.command == "all":
         return all_stages(args.count, args.seed)
 

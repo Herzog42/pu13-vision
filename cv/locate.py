@@ -8,9 +8,7 @@ import numpy as np
 
 from cv.deskew import estimate_skew, rotate
 from cv.io_utils import imread
-
-PANEL_SIZE = (779, 323)
-DISPLAY_QUAD = np.float32([[132, 50], [582, 50], [582, 176], [132, 176]])
+from cv.panel import DISPLAY_QUAD, PANEL_SIZE
 
 
 @dataclass
