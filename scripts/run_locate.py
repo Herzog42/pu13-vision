@@ -37,7 +37,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Найти панель ПУ-13 на изображении.")
     parser.add_argument("image", type=Path)
     parser.add_argument("--out", type=Path, default=ROOT / "data" / "out")
-    parser.add_argument("--display-size", default="900x252")
+    parser.add_argument("--display-size", default="450x126")
     args = parser.parse_args()
 
     frame = imread(args.image)
