@@ -1,0 +1,148 @@
+{
+  "panel_id": "pu13",
+  "name": "ПУ-13.001",
+  "canonical_size": [779, 323],
+  "indicator_quad": [[132, 50], [582, 50], [582, 176], [132, 176]],
+  "screens": [
+    {
+      "id": "nav",
+      "title": "Навигация",
+      "fields": ["time", "mode", "lat", "lon", "alt", "course"]
+    },
+    {
+      "id": "orient",
+      "title": "Углы ориентации",
+      "fields": ["roll", "pitch", "course"]
+    },
+    {
+      "id": "speed",
+      "title": "Скорости",
+      "fields": ["v_north", "v_east", "v_up"]
+    }
+  ],
+  "fields": [
+    {
+      "name": "time",
+      "label": "Текущее время",
+      "quad": [[330, 60], [395, 60], [395, 77], [330, 77]],
+      "type": "number",
+      "format": "hh:mm",
+      "tolerance": 0
+    },
+    {
+      "name": "mode",
+      "label": "Режим МНСТО",
+      "quad": [[495, 60], [572, 60], [572, 78], [495, 78]],
+      "type": "vocab",
+      "values": ["ОЖИДАНИЕ", "ВЫСТАВКА 08м", "ВЫСТАВКА 07м", "ВЫСТАВКА 06м", "ВЫСТАВКА 05м", "ВЫСТАВКА 04м", "ВЫСТАВКА 03м", "ВЫСТАВКА 02м", "ВЫСТАВКА 01м", "НАВИГАЦИЯ"],
+      "tolerance": 0
+    },
+    {
+      "name": "lat",
+      "label": "Широта",
+      "quad": [[158, 92], [320, 92], [320, 109], [158, 109]],
+      "type": "number",
+      "format": "dd°mm'ss.ss\"",
+      "tolerance": 0.001
+    },
+    {
+      "name": "lon",
+      "label": "Долгота",
+      "quad": [[158, 115], [320, 115], [320, 132], [158, 132]],
+      "type": "number",
+      "format": "ddd°mm'ss.ss\"",
+      "tolerance": 0.001
+    },
+    {
+      "name": "alt",
+      "label": "Высота",
+      "quad": [[470, 115], [560, 115], [560, 132], [470, 132]],
+      "type": "number",
+      "format": "dddd.d м",
+      "tolerance": 0.2
+    },
+    {
+      "name": "course",
+      "label": "Курс",
+      "quad": [[435, 92], [572, 92], [572, 109], [435, 109]],
+      "type": "number",
+      "format": "ddd°mm'ss\"",
+      "tolerance": 0.5
+    },
+    {
+      "name": "roll",
+      "label": "Крен",
+      "quad": [[160, 92], [300, 92], [300, 109], [160, 109]],
+      "type": "number",
+      "format": "±d°mm'",
+      "tolerance": 0.1
+    },
+    {
+      "name": "pitch",
+      "label": "Тангаж",
+      "quad": [[330, 92], [470, 92], [470, 109], [330, 109]],
+      "type": "number",
+      "format": "±d°mm'",
+      "tolerance": 0.1
+    },
+    {
+      "name": "v_north",
+      "label": "Скорость северная",
+      "quad": [[160, 145], [280, 145], [280, 162], [160, 162]],
+      "type": "number",
+      "format": "±d.dd м/с",
+      "tolerance": 0.1
+    },
+    {
+      "name": "v_east",
+      "label": "Скорость восточная",
+      "quad": [[300, 145], [420, 145], [420, 162], [300, 162]],
+      "type": "number",
+      "format": "±d.dd м/с",
+      "tolerance": 0.1
+    },
+    {
+      "name": "v_up",
+      "label": "Скорость вертикальная",
+      "quad": [[440, 145], [560, 145], [560, 162], [440, 162]],
+      "type": "number",
+      "format": "±d.dd м/с",
+      "tolerance": 0.1
+    }
+  ],
+  "indicators": [
+    {
+      "name": "mode_nav",
+      "label": "НАВИГАЦИЯ",
+      "quad": [[495, 60], [572, 60], [572, 78], [495, 78]],
+      "type": "text_state",
+      "values": ["выключен", "включён"]
+    },
+    {
+      "name": "warn",
+      "label": "Предупреждения",
+      "quad": [[560, 140], [575, 140], [575, 160], [560, 160]],
+      "type": "text_state",
+      "values": ["нет", "!"]
+    },
+    {
+      "name": "btn_on",
+      "label": "Вкл",
+      "quad": [[58, 118], [112, 118], [112, 143], [58, 143]],
+      "type": "button",
+      "values": ["погашена", "подсвечена", "нажата"]
+    },
+    {
+      "name": "btn_off",
+      "label": "Откл",
+      "quad": [[58, 87], [112, 87], [112, 110], [58, 110]],
+      "type": "button",
+      "values": ["погашена", "подсвечена", "нажата"]
+    }
+  ],
+  "recognition": {
+    "confidence_threshold": 0.75,
+    "temporal_window_frames": 5,
+    "max_frame_ms": 300
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "0. Проверить окружение",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["main.py", "check"],
+      "problemMatcher": []
+    },
+    {
+      "label": "1. Собрать список изображений",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["main.py", "prepare"],
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Сгенерировать синтетику",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["main.py", "synthetic", "--count", "10"],
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Оценить поиск панели",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["main.py", "evaluate"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Все этапы подряд",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["main.py", "all", "--count", "10"],
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "GitHub: войти",
+      "type": "shell",
+      "command": "& 'C:\\Program Files\\GitHub CLI\\gh.exe' auth login --hostname github.com --git-protocol https --web",
+      "problemMatcher": []
+    },
+    {
+      "label": "GitHub: запушить",
+      "type": "shell",
+      "command": "$env:Path = \"$env:LOCALAPPDATA\\Programs\\MinGit\\cmd;$env:Path\"; git push -u origin main",
+      "problemMatcher": []
+    },
+    {
+      "label": "Открыть прототип интерфейса",
+      "type": "shell",
+      "command": "Start-Process",
+      "args": ["${workspaceFolder}/ui/prototype.html"],
+      "problemMatcher": []
+    }
+  ]
+}

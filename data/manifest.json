@@ -1,0 +1,436 @@
+{
+  "count": 61,
+  "items": [
+    {
+      "file": "image001.jpg",
+      "width": 779,
+      "height": 323,
+      "bytes": 28189,
+      "kind": "panel",
+      "note": "фото панели ПУ-13"
+    },
+    {
+      "file": "image002.jpg",
+      "width": 736,
+      "height": 278,
+      "bytes": 36632,
+      "kind": "screen",
+      "note": "информационные поля, рисунок с номерами"
+    },
+    {
+      "file": "image003.jpg",
+      "width": 581,
+      "height": 155,
+      "bytes": 17382,
+      "kind": "screen"
+    },
+    {
+      "file": "image004.jpg",
+      "width": 587,
+      "height": 156,
+      "bytes": 13038,
+      "kind": "screen"
+    },
+    {
+      "file": "image005.jpg",
+      "width": 549,
+      "height": 158,
+      "bytes": 17516,
+      "kind": "screen"
+    },
+    {
+      "file": "image006.jpg",
+      "width": 566,
+      "height": 161,
+      "bytes": 20301,
+      "kind": "screen"
+    },
+    {
+      "file": "image007.jpg",
+      "width": 557,
+      "height": 161,
+      "bytes": 19943,
+      "kind": "screen"
+    },
+    {
+      "file": "image008.jpg",
+      "width": 568,
+      "height": 158,
+      "bytes": 19579,
+      "kind": "screen"
+    },
+    {
+      "file": "image009.jpg",
+      "width": 568,
+      "height": 164,
+      "bytes": 20334,
+      "kind": "screen"
+    },
+    {
+      "file": "image010.jpg",
+      "width": 562,
+      "height": 172,
+      "bytes": 17077,
+      "kind": "screen"
+    },
+    {
+      "file": "image011.jpg",
+      "width": 558,
+      "height": 145,
+      "bytes": 16547,
+      "kind": "screen"
+    },
+    {
+      "file": "image012.jpg",
+      "width": 551,
+      "height": 140,
+      "bytes": 16236,
+      "kind": "screen"
+    },
+    {
+      "file": "image013.jpg",
+      "width": 613,
+      "height": 181,
+      "bytes": 21518,
+      "kind": "screen",
+      "note": "экран ввода географических координат"
+    },
+    {
+      "file": "image014.jpg",
+      "width": 622,
+      "height": 178,
+      "bytes": 22339,
+      "kind": "screen",
+      "note": "экран калибровки системы"
+    },
+    {
+      "file": "image015.jpg",
+      "width": 630,
+      "height": 187,
+      "bytes": 18594,
+      "kind": "screen"
+    },
+    {
+      "file": "image016.gif",
+      "width": 617,
+      "height": 681,
+      "bytes": 64997,
+      "kind": "composite"
+    },
+    {
+      "file": "image017.gif",
+      "width": 736,
+      "height": 529,
+      "bytes": 62788,
+      "kind": "other"
+    },
+    {
+      "file": "image018.gif",
+      "width": 698,
+      "height": 1086,
+      "bytes": 108787,
+      "kind": "composite"
+    },
+    {
+      "file": "image019.gif",
+      "width": 754,
+      "height": 523,
+      "bytes": 57454,
+      "kind": "other"
+    },
+    {
+      "file": "image020.gif",
+      "width": 643,
+      "height": 693,
+      "bytes": 82196,
+      "kind": "composite"
+    },
+    {
+      "file": "image021.gif",
+      "width": 646,
+      "height": 799,
+      "bytes": 90009,
+      "kind": "composite"
+    },
+    {
+      "file": "image022.jpg",
+      "width": 565,
+      "height": 163,
+      "bytes": 18447,
+      "kind": "screen"
+    },
+    {
+      "file": "image023.jpg",
+      "width": 732,
+      "height": 185,
+      "bytes": 24876,
+      "kind": "screen"
+    },
+    {
+      "file": "image024.gif",
+      "width": 676,
+      "height": 1116,
+      "bytes": 140298,
+      "kind": "composite"
+    },
+    {
+      "file": "image025.jpg",
+      "width": 722,
+      "height": 208,
+      "bytes": 26912,
+      "kind": "screen"
+    },
+    {
+      "file": "image026.jpg",
+      "width": 680,
+      "height": 201,
+      "bytes": 24251,
+      "kind": "screen"
+    },
+    {
+      "file": "image027.gif",
+      "width": 635,
+      "height": 1094,
+      "bytes": 113983,
+      "kind": "composite"
+    },
+    {
+      "file": "image028.jpg",
+      "width": 710,
+      "height": 205,
+      "bytes": 25982,
+      "kind": "screen"
+    },
+    {
+      "file": "image029.jpg",
+      "width": 710,
+      "height": 210,
+      "bytes": 25960,
+      "kind": "screen"
+    },
+    {
+      "file": "image030.jpg",
+      "width": 761,
+      "height": 194,
+      "bytes": 25052,
+      "kind": "screen"
+    },
+    {
+      "file": "image031.jpg",
+      "width": 768,
+      "height": 228,
+      "bytes": 26938,
+      "kind": "screen"
+    },
+    {
+      "file": "image032.gif",
+      "width": 646,
+      "height": 1037,
+      "bytes": 119304,
+      "kind": "composite"
+    },
+    {
+      "file": "image033.jpg",
+      "width": 683,
+      "height": 202,
+      "bytes": 21543,
+      "kind": "screen"
+    },
+    {
+      "file": "image034.gif",
+      "width": 758,
+      "height": 922,
+      "bytes": 120362,
+      "kind": "composite"
+    },
+    {
+      "file": "image035.jpg",
+      "width": 694,
+      "height": 200,
+      "bytes": 25709,
+      "kind": "screen"
+    },
+    {
+      "file": "image036.jpg",
+      "width": 738,
+      "height": 188,
+      "bytes": 24636,
+      "kind": "screen"
+    },
+    {
+      "file": "image037.gif",
+      "width": 653,
+      "height": 1090,
+      "bytes": 128479,
+      "kind": "composite"
+    },
+    {
+      "file": "image038.jpg",
+      "width": 718,
+      "height": 207,
+      "bytes": 27097,
+      "kind": "screen"
+    },
+    {
+      "file": "image039.jpg",
+      "width": 753,
+      "height": 194,
+      "bytes": 26147,
+      "kind": "screen"
+    },
+    {
+      "file": "image040.gif",
+      "width": 666,
+      "height": 1090,
+      "bytes": 138960,
+      "kind": "composite"
+    },
+    {
+      "file": "image041.jpg",
+      "width": 749,
+      "height": 216,
+      "bytes": 28263,
+      "kind": "screen"
+    },
+    {
+      "file": "image042.jpg",
+      "width": 753,
+      "height": 188,
+      "bytes": 24965,
+      "kind": "screen"
+    },
+    {
+      "file": "image043.jpg",
+      "width": 752,
+      "height": 191,
+      "bytes": 24906,
+      "kind": "screen"
+    },
+    {
+      "file": "image044.jpg",
+      "width": 663,
+      "height": 196,
+      "bytes": 23767,
+      "kind": "screen"
+    },
+    {
+      "file": "image045.gif",
+      "width": 705,
+      "height": 1055,
+      "bytes": 133783,
+      "kind": "composite"
+    },
+    {
+      "file": "image046.jpg",
+      "width": 713,
+      "height": 212,
+      "bytes": 22657,
+      "kind": "screen"
+    },
+    {
+      "file": "image047.gif",
+      "width": 691,
+      "height": 817,
+      "bytes": 105017,
+      "kind": "composite"
+    },
+    {
+      "file": "image048.jpg",
+      "width": 758,
+      "height": 218,
+      "bytes": 28660,
+      "kind": "screen"
+    },
+    {
+      "file": "image049.jpg",
+      "width": 716,
+      "height": 188,
+      "bytes": 26453,
+      "kind": "screen"
+    },
+    {
+      "file": "image050.jpg",
+      "width": 802,
+      "height": 211,
+      "bytes": 28807,
+      "kind": "screen"
+    },
+    {
+      "file": "image051.jpg",
+      "width": 702,
+      "height": 196,
+      "bytes": 22139,
+      "kind": "screen"
+    },
+    {
+      "file": "image052.gif",
+      "width": 654,
+      "height": 1056,
+      "bytes": 126579,
+      "kind": "composite"
+    },
+    {
+      "file": "image053.jpg",
+      "width": 730,
+      "height": 211,
+      "bytes": 26454,
+      "kind": "screen"
+    },
+    {
+      "file": "image054.jpg",
+      "width": 823,
+      "height": 212,
+      "bytes": 28937,
+      "kind": "screen"
+    },
+    {
+      "file": "image055.jpg",
+      "width": 817,
+      "height": 209,
+      "bytes": 20039,
+      "kind": "screen"
+    },
+    {
+      "file": "image056.gif",
+      "width": 666,
+      "height": 1078,
+      "bytes": 131466,
+      "kind": "composite"
+    },
+    {
+      "file": "image057.jpg",
+      "width": 742,
+      "height": 214,
+      "bytes": 27218,
+      "kind": "screen"
+    },
+    {
+      "file": "image058.jpg",
+      "width": 747,
+      "height": 194,
+      "bytes": 25876,
+      "kind": "screen"
+    },
+    {
+      "file": "image059.jpg",
+      "width": 726,
+      "height": 187,
+      "bytes": 24377,
+      "kind": "screen"
+    },
+    {
+      "file": "image060.jpg",
+      "width": 777,
+      "height": 204,
+      "bytes": 28478,
+      "kind": "screen"
+    },
+    {
+      "file": "image061.jpg",
+      "width": 703,
+      "height": 208,
+      "bytes": 25430,
+      "kind": "screen"
+    }
+  ]
+}

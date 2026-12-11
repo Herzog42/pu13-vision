@@ -1,0 +1,72 @@
+{
+  "id": "gk8_full",
+  "name": "Гирокомпасирование 8 минут",
+  "panel_id": "pu13",
+  "on_mismatch": "stop",
+  "steps": [
+    {
+      "id": "check_frame",
+      "title": "Проверка кадра и режима",
+      "expected": {
+        "mode": "ОЖИДАНИЕ"
+      },
+      "timeout_ms": 5000
+    },
+    {
+      "id": "start_gk",
+      "title": "Запуск гирокомпасирования",
+      "command": "gk_start",
+      "expected": {
+        "mode": "ВЫСТАВКА 08м"
+      },
+      "timeout_ms": 10000
+    },
+    {
+      "id": "monitor_gk",
+      "title": "Контроль гирокомпасирования",
+      "expected": {
+        "mode_sequence": [
+          "ВЫСТАВКА 08м",
+          "ВЫСТАВКА 07м",
+          "ВЫСТАВКА 06м",
+          "ВЫСТАВКА 05м",
+          "ВЫСТАВКА 04м",
+          "ВЫСТАВКА 03м",
+          "ВЫСТАВКА 02м",
+          "ВЫСТАВКА 01м"
+        ]
+      },
+      "on_abort": ["ОЖИДАНИЕ"],
+      "timeout_ms": 540000
+    },
+    {
+      "id": "wait_nav",
+      "title": "Переход в навигацию",
+      "expected": {
+        "mode": "НАВИГАЦИЯ"
+      },
+      "timeout_ms": 60000
+    },
+    {
+      "id": "read_params",
+      "title": "Снятие навигационных параметров",
+      "expected": {
+        "fields": {
+          "course": { "value": 12.295, "tolerance": 0.5 },
+          "lat": { "value": 57.9986, "tolerance": 0.001 },
+          "lon": { "value": 56.2678, "tolerance": 0.001 },
+          "alt": { "value": 123.0, "tolerance": 0.2 },
+          "v_north": { "value": 0.0, "tolerance": 0.1 },
+          "v_east": { "value": 0.0, "tolerance": 0.1 }
+        }
+      },
+      "timeout_ms": 5000
+    },
+    {
+      "id": "build_protocol",
+      "title": "Формирование протокола",
+      "action": "build_protocol",
+      "timeout_ms": 5000
+    }
+  ]
+}

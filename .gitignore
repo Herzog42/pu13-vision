@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Генерируется скриптами, в репозиторий не попадает
+data/synthetic/
+data/out/
+data/reports/
+
+# Языковые данные и прочие крупные файлы
+models/
+*.log
+
+.vscode/*.local
+.DS_Store
+Thumbs.db

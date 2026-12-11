@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПУ-13 · Контроль испытаний</title>
+<style>
+  :root {
+    --bg: #e9e6df;
+    --window: #f6f5f1;
+    --panel: #ffffff;
+    --border: #b3aea3;
+    --border-light: #d6d2c8;
+    --header: #e4e1d8;
+    --header-2: #edeae2;
+    --text: #1f1f1f;
+    --muted: #5f5b53;
+    --accent: #245c9c;
+    --accent-bg: #d9e6f4;
+    --ok: #1f6b32;
+    --warn: #8a5a00;
+    --bad: #a02020;
+    --mono: Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 12.5px/1.38 "Segoe UI", Tahoma, sans-serif;
+  }
+  button, select { font: inherit; color: var(--text); }
+  h1, h2, h3 { margin: 0; font-size: 12.5px; font-weight: 600; }
+
+  .app { height: 100vh; display: flex; flex-direction: column; }
+
+  .menubar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 6px;
+    background: var(--window);
+    border-bottom: 1px solid var(--border-light);
+    font-size: 12px;
+  }
+  .menubar span { padding: 2px 8px; white-space: nowrap; }
+  .menubar span:hover { background: #dcd8cf; }
+  .menubar .grow { flex: 1; }
+  .menubar .caption { color: var(--muted); }
+
+  .titlebar {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 9px 12px 7px;
+    background: var(--window);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .titlebar .title { font-size: 15px; font-weight: 600; }
+  .titlebar .meta { color: var(--muted); font-size: 12px; margin-left: auto; }
+
+  .tabbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 0 10px;
+    background: var(--header-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    padding: 6px 18px;
+    background: #dcd8cf;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 2px 2px 0 0;
+    position: relative;
+    top: 1px;
+    color: #3a3732;
+  }
+  .tab:hover { background: #e6e2d9; }
+  .tab.active { background: var(--panel); font-weight: 600; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: var(--window);
+    border-bottom: 1px solid var(--border);
+  }
+  .btn {
+    padding: 3px 12px;
+    background: #f1efe9;
+    border: 1px solid #9d978c;
+    border-radius: 2px;
+    min-height: 24px;
+  }
+  .btn:hover { background: #e9e6de; }
+  .btn:active { background: #ddd9cf; }
+  .btn.primary { background: #e4edf7; border-color: #7591ad; font-weight: 600; }
+  .btn.primary:hover { background: #d8e6f5; }
+  .btn:disabled { color: #999; }
+  .sep { width: 1px; align-self: stretch; background: var(--border-light); margin: 0 4px; }
+  .toolbar .role { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .toolbar select {
+    padding: 2px 4px;
+    background: #fff;
+    border: 1px solid #9d978c;
+    border-radius: 2px;
+  }
+  .toolbar .right { margin-left: auto; color: var(--muted); }
+
+  .content { flex: 1; overflow: auto; padding: 10px; }
+
+  .notice {
+    display: none;
+    margin-bottom: 8px;
+    padding: 6px 9px;
+    background: #fbf3dc;
+    border: 1px solid #d9c48a;
+    color: #6b4d00;
+  }
+  .notice.show { display: block; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .block {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 4px 8px;
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .block-head .meta { margin-left: auto; color: var(--muted); font-weight: normal; font-size: 11.5px; }
+  .block-foot { padding: 6px 8px; border-top: 1px solid var(--border-light); }
+
+  .split-main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); gap: 10px; }
+  .split-main .block { margin-bottom: 0; }
+  .split-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .split-two .block { margin-bottom: 0; }
+
+  .camera { position: relative; background: #1b1b1b; overflow: hidden; border-bottom: 1px solid var(--border-light); }
+  .camera img { display: block; width: 100%; height: auto; }
+  .overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .roi { fill: none; stroke: #54a6ff; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .roi-mode { stroke: #f0c25a; }
+  .roi-btn { stroke: #e6e6e6; stroke-dasharray: 4 3; }
+  .roi-label {
+    font: 9.5px "Segoe UI", sans-serif;
+    fill: #ffe9a8;
+    paint-order: stroke;
+    stroke: #1b1b1b;
+    stroke-width: 2.6px;
+  }
+  .corner { fill: #54a6ff; }
+  .camera-foot {
+    display: flex;
+    gap: 18px;
+    padding: 4px 8px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .camera-foot b { color: var(--text); font-weight: 600; }
+
+  table.grid { width: 100%; border-collapse: collapse; }
+  table.grid th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11.5px;
+    color: #3e3a33;
+    background: var(--header-2);
+    border-bottom: 1px solid var(--border);
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+  table.grid td {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+  table.grid tbody tr:last-child td { border-bottom: 0; }
+  table.grid tbody tr:nth-child(even) td { background: #faf9f6; }
+  table.grid tbody tr.low td { background: #fdf4de; }
+  .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .ok { color: var(--ok); }
+  .warn { color: var(--warn); }
+  .bad { color: var(--bad); }
+  .muted { color: var(--muted); }
+  .right { text-align: right; }
+  .center { text-align: center; }
+  .nowrap { white-space: nowrap; }
+
+  .cycle-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); }
+  .cycle-split > div + div { border-left: 1px solid var(--border); }
+  .eventlog { background: #fbfaf7; max-height: 260px; overflow: auto; }
+  .event {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: 8px;
+    padding: 3px 8px;
+    border-bottom: 1px solid #ece9e2;
+    font-size: 11.5px;
+  }
+  .event:last-child { border-bottom: 0; }
+  .event time { font-family: var(--mono); color: var(--muted); font-size: 11px; }
+
+  pre {
+    margin: 0;
+    padding: 8px;
+    background: #fbfaf7;
+    border: 0;
+    overflow: auto;
+    max-height: 430px;
+    font: 11.5px/1.5 var(--mono);
+    color: #2b2b2b;
+  }
+  .kv-table td:first-child { color: var(--muted); width: 62%; }
+  .kv-table td:last-child { text-align: right; white-space: nowrap; }
+
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 52px; gap: 10px; align-items: center; padding: 3px 8px; }
+  .bar { height: 8px; background: #e6e3db; border: 1px solid #c9c4b9; }
+  .bar i { display: block; height: 100%; background: #6f93b8; }
+  .bar-row .pct { text-align: right; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .hint { padding: 6px 8px; color: var(--muted); font-size: 11.5px; }
+
+  .link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-size: 12px;
+  }
+  .link:hover { color: #123e6e; }
+
+  .statusbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 8px;
+    background: var(--header);
+    border-top: 1px solid var(--border);
+    color: #3e3a33;
+    font-size: 11.5px;
+  }
+  .statusbar .right { margin-left: auto; }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(30, 30, 30, 0.45);
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    width: min(860px, 100%);
+    background: var(--window);
+    border: 1px solid #6f6a60;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    background: #dcd8cf;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .modal-head button {
+    margin-left: auto;
+    width: 22px;
+    height: 20px;
+    border: 1px solid #9d978c;
+    background: #f1efe9;
+    line-height: 1;
+  }
+  .modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+  .frame { position: relative; border: 1px solid var(--border); overflow: hidden; background: #1b1b1b; }
+  .frame img { display: block; width: 100%; }
+  .frame-roi {
+    position: absolute;
+    left: 17%;
+    top: 15.5%;
+    width: 57.4%;
+    height: 39%;
+    border: 2px solid #e05a5a;
+    box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.22);
+  }
+  .crop {
+    border: 1px solid var(--border);
+    min-height: 150px;
+    background-color: #0d0d0d;
+    background-image: url("assets/display_nav.jpg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+  }
+  .modal-foot {
+    padding: 0 10px 10px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  @media (max-width: 980px) {
+    .split-main { grid-template-columns: 1fr; }
+    .cycle-split { grid-template-columns: 1fr; }
+    .cycle-split > div + div { border-left: 0; border-top: 1px solid var(--border); }
+    .split-two { grid-template-columns: 1fr; }
+    .modal-body { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .titlebar { flex-wrap: wrap; }
+    .titlebar .meta { margin-left: 0; width: 100%; }
+    .tab { padding: 6px 12px; }
+    .toolbar { flex-wrap: wrap; }
+    .toolbar .right { width: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="menubar">
+    <span>Файл</span>
+    <span>Правка</span>
+    <span>Вид</span>
+    <span>Испытание</span>
+    <span>Сервис</span>
+    <span>Справка</span>
+    <span class="grow"></span>
+    <span class="caption">ПУ-13.001 · стенд 1</span>
+  </div>
+
+  <div class="titlebar">
+    <div class="title">Контроль испытаний ПУ-13</div>
+    <div class="meta">Смена 1 · оператор А. Смирнов · 11.12.2026</div>
+  </div>
+
+  <div class="tabbar" role="tablist">
+    <button class="tab active" data-tab="cycle" role="tab">Цикл</button>
+    <button class="tab" data-tab="config" role="tab">Конфигурация</button>
+    <button class="tab" data-tab="protocol" role="tab">Протокол</button>
+    <button class="tab" data-tab="analytics" role="tab">Аналитика</button>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn primary" id="startBtn">Начать цикл</button>
+    <button class="btn" id="retryBtn">Повторить шаг</button>
+    <button class="btn" id="csvBtn">Экспорт CSV</button>
+    <div class="sep"></div>
+    <label class="role">Роль
+      <select id="roleSelect">
+        <option value="engineer">Инженер-испытатель</option>
+        <option value="manager">Руководитель испытаний</option>
+      </select>
+    </label>
+    <span class="right" id="connState">Камера 1 · 25 к/с · связь есть</span>
+  </div>
+
+  <div class="content">
+    <div class="notice" id="managerNote">
+      Режим руководителя. Доступны протокол, архив циклов и аналитика. Изменение конфигурации скрыто.
+    </div>
+
+    <section class="tab-panel active" id="tab-cycle">
+      <div class="split-main">
+        <div class="block">
+          <div class="block-head">
+            Кадр с камеры
+            <span class="meta">1280×720 · гомография 0,94 · inliers 128 · кадр <span id="frameNo">001284</span></span>
+          </div>
+          <div class="camera">
+            <img src="assets/panel.jpg" alt="Панель ПУ-13">
+            <svg class="overlay" viewBox="0 0 779 323" aria-hidden="true">
+              <rect x="132" y="50" width="450" height="126" class="roi"/>
+              <text x="132" y="46" class="roi-label">экран · 0,94</text>
+              <circle cx="132" cy="50" r="2.2" class="corner"/>
+              <circle cx="582" cy="50" r="2.2" class="corner"/>
+              <circle cx="582" cy="176" r="2.2" class="corner"/>
+              <circle cx="132" cy="176" r="2.2" class="corner"/>
+
+              <rect x="495" y="60" width="77" height="18" class="roi roi-mode"/>
+              <text x="495" y="56" class="roi-label">режим · 0,99</text>
+
+              <rect x="58" y="118" width="54" height="25" class="roi roi-btn"/>
+              <text x="58" y="114" class="roi-label">кнопка ВКЛ</text>
+            </svg>
+          </div>
+          <div class="camera-foot">
+            <span>Источник: <b>PTZ-01</b></span>
+            <span>Экспозиция: <b>1/120</b></span>
+            <span>Усиление: <b>6 дБ</b></span>
+            <span>Фокус: <b>авто</b></span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            Распознанные поля
+            <span class="meta">8 полей · 7 достоверны · 1 на проверку</span>
+          </div>
+          <table class="grid">
+            <thead>
+              <tr><th>Поле</th><th>Значение</th><th class="right">Достоверность</th><th>Состояние</th></tr>
+            </thead>
+            <tbody id="fieldBody"></tbody>
+          </table>
+          <div class="block-foot">
+            <button class="btn" data-evidence="001284">Открыть кадр-доказательство</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          Цикл ГК-8
+          <span class="meta">программа gk8_full.json · остановлен на шаге 5</span>
+        </div>
+        <div class="cycle-split">
+          <div>
+            <table class="grid">
+              <thead>
+                <tr><th style="width:34px">№</th><th>Шаг</th><th>Состояние</th><th class="right">Время</th></tr>
+              </thead>
+              <tbody id="stepBody"></tbody>
+            </table>
+          </div>
+          <div>
+            <div class="eventlog" id="eventLog"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-config">
+      <div class="split-two">
+        <div class="block">
+          <div class="block-head">
+            Профиль пульта
+            <span class="meta">config/panel_pu13.json</span>
+            <button class="btn" id="cfgBtn" style="margin-left:8px">Скачать JSON</button>
+          </div>
+          <pre id="cfgPreview"></pre>
+          <div class="hint">Зоны задаются четырёхугольниками в каноническом размере 779×323. Файл читается при старте, правка кода не нужна.</div>
+        </div>
+        <div class="block">
+          <div class="block-head">Поля и допуски <span class="meta">8 обязательных</span></div>
+          <table class="grid">
+            <thead><tr><th>Имя</th><th>Поле</th><th>Тип</th><th class="right">Допуск</th></tr></thead>
+            <tbody id="fieldList"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-protocol">
+      <div class="block">
+        <div class="block-head">
+          Протокол цикла ГК-8
+          <span class="meta">цикл 2026-12-11T16:37 · CSV UTF-8</span>
+          <button class="btn" id="csvBtn2" style="margin-left:8px">Экспорт CSV</button>
+        </div>
+        <div style="overflow:auto">
+          <table class="grid">
+            <thead>
+              <tr>
+                <th>Шаг</th><th>Время</th><th>Поле</th><th>Задано</th><th>Факт</th>
+                <th>Отклонение</th><th>Допуск</th><th>Вердикт</th><th>Кадр</th>
+              </tr>
+            </thead>
+            <tbody id="protocolBody"></tbody>
+          </table>
+        </div>
+        <div class="hint">Цикл остановлен на шаге 5. Кадр 001284 и интервал видео 00:07:58.120–00:08:00.420 приложены к архиву.</div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-analytics">
+      <div class="split-two">
+        <div class="block">
+          <div class="block-head">Показатели смены <span class="meta">412 кадра · синтетика</span></div>
+          <table class="grid kv-table">
+            <tbody>
+              <tr><td>Точность по полям</td><td>96,4 %</td></tr>
+              <tr><td>Среднее время кадра</td><td>55 мс</td></tr>
+              <tr><td>Циклов без оператора</td><td>10 из 12</td></tr>
+              <tr><td>Расхождений за смену</td><td>2</td></tr>
+              <tr><td>Режимы распознаны</td><td>99,1 %</td></tr>
+              <tr><td>Пустые разряды</td><td>97,6 %</td></tr>
+              <tr><td>Ложные срабатывания</td><td>0 из 60</td></tr>
+            </tbody>
+          </table>
+          <div class="hint">Синтетический набор, 412 кадров.</div>
+        </div>
+        <div class="block">
+          <div class="block-head">Точность по полям <span class="meta">нормированная корреляция</span></div>
+          <div style="padding:6px 0" id="accuracyBars"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="statusbar">
+    <span id="statusText">Готово</span>
+    <span class="right">Кадр <span id="statusFrame">001284</span> · 25 к/с · стенд 1</span>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Кадр-доказательство">
+  <div class="modal-card">
+    <div class="modal-head">
+      Кадр-доказательство · <span id="modalFrame">001284</span>
+      <button id="modalClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="frame">
+        <img src="assets/panel.jpg" alt="Кадр с камеры">
+        <div class="frame-roi"></div>
+      </div>
+      <div class="crop"></div>
+    </div>
+    <div class="modal-foot">
+      Шаг 5 · поле «Высота» · 16:45:02.120 · факт 123,5 м · задано 123,0 ± 0,2 м · достоверность 0,94.<br>
+      Видео: 00:07:58.120–00:08:00.420.
+    </div>
+  </div>
+</div>
+
+<script>
+  const fieldRows = [
+    ["mode", "Режим", "НАВИГАЦИЯ", "0,99", "достоверно", false],
+    ["course", "Курс", "012°17′43″", "0,97", "достоверно", false],
+    ["lat", "Широта", "57°59′55,00″", "0,96", "достоверно", false],
+    ["lon", "Долгота", "056°16′04,00″", "0,96", "достоверно", false],
+    ["alt", "Высота", "0123,5 м", "0,94", "достоверно", false],
+    ["v_north", "Скорость северная", "+0,02 м/с", "0,71", "проверить", true],
+    ["roll", "Крен", "−0°12′", "0,93", "достоверно", false],
+    ["pitch", "Тангаж", "+0°03′", "0,92", "достоверно", false]
+  ];
+
+  const stepRows = [
+    [1, "Проверка кадра и режима", "выполнен", "0,4 с", "ok"],
+    [2, "Запуск гирокомпасирования", "выполнен", "0,2 с", "ok"],
+    [3, "Контроль гирокомпасирования", "выполнен", "7 мин 58 с", "ok"],
+    [4, "Переход в навигацию", "выполнен", "1,1 с", "ok"],
+    [5, "Снятие навигационных параметров", "расхождение", "16:45:02", "bad"],
+    [6, "Формирование протокола", "остановлен", "—", "muted"]
+  ];
+
+  const events = [
+    ["16:37:02", "Индикатор найден, гомография 0,94", ""],
+    ["16:37:03", "Режим ВЫСТАВКА 08м", ""],
+    ["16:37:04", "Команда gk_start зафиксирована", ""],
+    ["16:44:58", "Режим НАВИГАЦИЯ, отсчёт завершён", ""],
+    ["16:45:01", "Скорость северная 0,71, требуется проверка", "warn"],
+    ["16:45:02", "Шаг 5, высота 123,5 м при допуске 123,0 ± 0,2 м", "bad"],
+    ["16:45:02", "Цикл остановлен, кадр 001284 сохранён", "bad"]
+  ];
+
+  const protocolRows = [
+    { step: 5, time: "16:45:02.120", field: "Высота", expected: "123,0 м", actual: "123,5 м", dev: "+0,5 м", tol: "0,2 м", verdict: "расхождение", frame: "001284" },
+    { step: 5, time: "16:45:02.120", field: "Курс", expected: "12,0°", actual: "12,295°", dev: "+0,295°", tol: "0,5°", verdict: "соответствует", frame: "001284" },
+    { step: 5, time: "16:45:02.120", field: "Скорость северная", expected: "0,00 м/с", actual: "+0,02 м/с", dev: "+0,02", tol: "0,10", verdict: "соответствует", frame: "001284" },
+    { step: 5, time: "16:45:02.120", field: "Широта", expected: "57,9986°", actual: "57,9986°", dev: "0,0000", tol: "0,0010", verdict: "соответствует", frame: "001284" },
+    { step: 4, time: "16:44:58.900", field: "Режим", expected: "НАВИГАЦИЯ", actual: "НАВИГАЦИЯ", dev: "0", tol: "0", verdict: "соответствует", frame: "001271" }
+  ];
+
+  const accuracy = [
+    ["Режим", 99.1], ["Курс", 97.8], ["Широта", 96.9], ["Долгота", 96.4],
+    ["Высота", 95.1], ["Крен", 92.7], ["Тангаж", 91.8], ["Скорости", 89.6]
+  ];
+
+  const panelConfig = {
+    panel_id: "pu13",
+    canonical_size: [779, 323],
+    confidence_threshold: 0.75,
+    fields: fieldRows.map(row => ({
+      name: row[0],
+      label: row[1],
+      value: row[2],
+      tolerance: row[0] === "mode" ? "0" : (row[0] === "alt" ? "0,2 м" : "0,001")
+    }))
+  };
+
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
+  function status(text) {
+    $("#statusText").textContent = text;
+  }
+
+  function renderFields() {
+    $("#fieldBody").innerHTML = fieldRows.map(row => {
+      const low = row[5] ? " class=\"low\"" : "";
+      const state = row[5]
+        ? `<span class="warn">${row[4]}</span>`
+        : `<span class="ok">${row[4]}</span>`;
+      return `<tr${low}>
+        <td>${row[1]}</td>
+        <td class="num">${row[2]}</td>
+        <td class="num right">${row[3]}</td>
+        <td>${state}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderSteps() {
+    $("#stepBody").innerHTML = stepRows.map(row => `
+      <tr>
+        <td class="num">${row[0]}</td>
+        <td>${row[1]}</td>
+        <td class="${row[4]}">${row[2]}</td>
+        <td class="num right">${row[3]}</td>
+      </tr>`).join("");
+  }
+
+  function renderEvents() {
+    $("#eventLog").innerHTML = events.map(row => `
+      <div class="event">
+        <time>${row[0]}</time>
+        <div class="${row[2]}">${row[1]}</div>
+      </div>`).join("");
+  }
+
+  function renderProtocol() {
+    $("#protocolBody").innerHTML = protocolRows.map(row => {
+      const bad = row.verdict === "расхождение";
+      return `<tr>
+        <td class="num">${row.step}</td>
+        <td class="num">${row.time}</td>
+        <td>${row.field}</td>
+        <td class="num">${row.expected}</td>
+        <td class="num">${row.actual}</td>
+        <td class="num ${bad ? "bad" : ""}">${row.dev}</td>
+        <td class="num">${row.tol}</td>
+        <td class="${bad ? "bad" : "ok"}">${row.verdict}</td>
+        <td><button class="link" data-evidence="${row.frame}">${row.frame}</button></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderFieldList() {
+    $("#fieldList").innerHTML = fieldRows.map(row => `
+      <tr>
+        <td class="num">${row[0]}</td>
+        <td>${row[1]}</td>
+        <td>${row[0] === "mode" ? "слово" : "число"}</td>
+        <td class="num right">${row[0] === "mode" ? "—" : (row[0] === "alt" ? "0,2 м" : "0,001")}</td>
+      </tr>`).join("");
+  }
+
+  function renderAccuracy() {
+    $("#accuracyBars").innerHTML = accuracy.map(([name, value]) => `
+      <div class="bar-row">
+        <span>${name}</span>
+        <div class="bar"><i style="width:${value}%"></i></div>
+        <span class="pct">${String(value).replace(".", ",")}%</span>
+      </div>`).join("");
+  }
+
+  function renderConfig() {
+    $("#cfgPreview").textContent = JSON.stringify(panelConfig, null, 2);
+  }
+
+  function activateTab(name) {
+    $$(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.tab === name));
+    $$(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === "tab-" + name));
+  }
+
+  $$(".tab").forEach(tab => tab.addEventListener("click", () => activateTab(tab.dataset.tab)));
+
+  $("#roleSelect").addEventListener("change", (event) => {
+    const manager = event.target.value === "manager";
+    $("#managerNote").classList.toggle("show", manager);
+    activateTab(manager ? "protocol" : "cycle");
+    status(manager ? "Роль: руководитель испытаний" : "Роль: инженер-испытатель");
+  });
+
+  let running = false;
+  $("#startBtn").addEventListener("click", () => {
+    running = !running;
+    $("#startBtn").textContent = running ? "Пауза" : "Продолжить";
+    status(running ? "Цикл выполняется, шаг 5" : "Цикл на паузе");
+  });
+
+  $("#retryBtn").addEventListener("click", () => {
+    status("Шаг 5 поставлен в очередь повторного прогона. Накопленные данные сохранены.");
+  });
+
+  function exportCsv() {
+    const head = ["Шаг", "Время", "Поле", "Задано", "Факт", "Отклонение", "Допуск", "Вердикт", "Кадр"];
+    const lines = [head.join(";")].concat(protocolRows.map(row =>
+      [row.step, row.time, row.field, row.expected, row.actual, row.dev, row.tol, row.verdict, row.frame]
+        .map(value => `"${String(value).replace(/"/g, '""')}"`).join(";")
+    ));
+    const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "protocol_gk8.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
+    status("Файл protocol_gk8.csv сохранён");
+  }
+  $("#csvBtn").addEventListener("click", exportCsv);
+  $("#csvBtn2").addEventListener("click", exportCsv);
+
+  $("#cfgBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(panelConfig, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "panel_pu13.json";
+    link.click();
+    URL.revokeObjectURL(link.href);
+    status("Файл panel_pu13.json сохранён");
+  });
+
+  function openEvidence(frame) {
+    $("#modalFrame").textContent = frame;
+    $("#modal").classList.add("open");
+  }
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-evidence]");
+    if (button) openEvidence(button.dataset.evidence);
+  });
+  $("#modalClose").addEventListener("click", () => $("#modal").classList.remove("open"));
+  $("#modal").addEventListener("click", (event) => {
+    if (event.target === $("#modal")) $("#modal").classList.remove("open");
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") $("#modal").classList.remove("open");
+  });
+
+  let frame = 1284;
+  setInterval(() => {
+    frame += 25;
+    const padded = String(frame).padStart(6, "0");
+    $("#frameNo").textContent = padded;
+    $("#statusFrame").textContent = padded;
+  }, 1000);
+
+  renderFields();
+  renderSteps();
+  renderEvents();
+  renderProtocol();
+  renderFieldList();
+  renderAccuracy();
+  renderConfig();
+</script>
+</body>
+</html>
