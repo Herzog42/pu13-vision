@@ -350,7 +350,7 @@
 
   <div class="titlebar">
     <div class="title">Контроль испытаний ПУ-13</div>
-    <div class="meta">Смена 1 · оператор А. Смирнов · 11.12.2026</div>
+    <div class="meta">Смена 1 · стенд 1 · 11.12.2026</div>
   </div>
 
   <div class="tabbar" role="tablist">
@@ -495,23 +495,27 @@
     <section class="tab-panel" id="tab-analytics">
       <div class="split-two">
         <div class="block">
-          <div class="block-head">Показатели смены <span class="meta">412 кадра · синтетика</span></div>
+          <div class="block-head">Поиск панели <span class="meta">440 кадров · синтетика</span></div>
           <table class="grid kv-table">
             <tbody>
-              <tr><td>Точность по полям</td><td>96,4 %</td></tr>
-              <tr><td>Среднее время кадра</td><td>55 мс</td></tr>
-              <tr><td>Циклов без оператора</td><td>10 из 12</td></tr>
-              <tr><td>Расхождений за смену</td><td>2</td></tr>
-              <tr><td>Режимы распознаны</td><td>99,1 %</td></tr>
-              <tr><td>Пустые разряды</td><td>97,6 %</td></tr>
-              <tr><td>Ложные срабатывания</td><td>0 из 60</td></tr>
+              <tr><td>Панель найдена</td><td>440 из 440</td></tr>
+              <tr><td>Ошибка углов, среднее</td><td>0,32 px</td></tr>
+              <tr><td>Ошибка углов, 95-й процентиль</td><td>0,51 px</td></tr>
+              <tr><td>Ошибка углов, максимум</td><td>0,74 px</td></tr>
+              <tr><td>Время кадра, среднее</td><td>55 мс</td></tr>
+              <tr><td>Время кадра, 95-й процентиль</td><td>63 мс</td></tr>
             </tbody>
           </table>
-          <div class="hint">Синтетический набор, 412 кадров.</div>
         </div>
         <div class="block">
-          <div class="block-head">Точность по полям <span class="meta">нормированная корреляция</span></div>
-          <div style="padding:6px 0" id="accuracyBars"></div>
+          <div class="block-head">Условия проверки</div>
+          <div class="hint">
+            44 экрана из PDF, по 10 кадров на экран. Поворот до 15°, сдвиг, блик, размытие, шум и строки развёртки.
+            Кадры собраны из одного фото панели, поэтому ошибка 0,32 px относится к синтетике.
+          </div>
+          <div class="hint">
+            Реальное видео с камеры не проверялось. Чтение полей и цикл ещё не реализованы.
+          </div>
         </div>
       </div>
     </section>
@@ -580,11 +584,6 @@
     { step: 5, time: "16:45:02.120", field: "Скорость северная", expected: "0,00 м/с", actual: "+0,02 м/с", dev: "+0,02", tol: "0,10", verdict: "соответствует", frame: "001284" },
     { step: 5, time: "16:45:02.120", field: "Широта", expected: "57,9986°", actual: "57,9986°", dev: "0,0000", tol: "0,0010", verdict: "соответствует", frame: "001284" },
     { step: 4, time: "16:44:58.900", field: "Режим", expected: "НАВИГАЦИЯ", actual: "НАВИГАЦИЯ", dev: "0", tol: "0", verdict: "соответствует", frame: "001271" }
-  ];
-
-  const accuracy = [
-    ["Режим", 99.1], ["Курс", 97.8], ["Широта", 96.9], ["Долгота", 96.4],
-    ["Высота", 95.1], ["Крен", 92.7], ["Тангаж", 91.8], ["Скорости", 89.6]
   ];
 
   const panelConfig = {
@@ -664,15 +663,6 @@
         <td>${row[0] === "mode" ? "слово" : "число"}</td>
         <td class="num right">${row[0] === "mode" ? "—" : (row[0] === "alt" ? "0,2 м" : "0,001")}</td>
       </tr>`).join("");
-  }
-
-  function renderAccuracy() {
-    $("#accuracyBars").innerHTML = accuracy.map(([name, value]) => `
-      <div class="bar-row">
-        <span>${name}</span>
-        <div class="bar"><i style="width:${value}%"></i></div>
-        <span class="pct">${String(value).replace(".", ",")}%</span>
-      </div>`).join("");
   }
 
   function renderConfig() {
@@ -760,7 +750,6 @@
   renderEvents();
   renderProtocol();
   renderFieldList();
-  renderAccuracy();
   renderConfig();
 </script>
 </body>

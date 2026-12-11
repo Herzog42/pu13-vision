@@ -38,18 +38,6 @@
       "group": { "kind": "build", "isDefault": true }
     },
     {
-      "label": "GitHub: войти",
-      "type": "shell",
-      "command": "& 'C:\\Program Files\\GitHub CLI\\gh.exe' auth login --hostname github.com --git-protocol https --web",
-      "problemMatcher": []
-    },
-    {
-      "label": "GitHub: запушить",
-      "type": "shell",
-      "command": "$env:Path = \"$env:LOCALAPPDATA\\Programs\\MinGit\\cmd;$env:Path\"; git push -u origin main",
-      "problemMatcher": []
-    },
-    {
       "label": "Открыть прототип интерфейса",
       "type": "shell",
       "command": "Start-Process",
