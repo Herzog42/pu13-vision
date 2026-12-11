@@ -39,6 +39,7 @@ def main() -> None:
     times: list[float] = []
     failures: list[dict] = []
     inliers: list[int] = []
+    deskewed = 0
 
     for item in items:
         frame_path = SYNTH / item["frame"]
@@ -58,6 +59,8 @@ def main() -> None:
         error = corner_error(predicted, expected)
         errors.append(error)
         inliers.append(result.inliers)
+        if result.deskewed:
+            deskewed += 1
         if error > 6.0:
             failures.append({"frame": item["frame"], "reason": "corner_error", "error": round(error, 2), "inliers": result.inliers})
 
@@ -79,6 +82,7 @@ def main() -> None:
         "time_ms_mean": round(float(np.mean(times)), 2),
         "time_ms_p95": round(float(np.percentile(times, 95)), 2),
         "inliers_mean": round(float(np.mean(inliers)), 1) if inliers else None,
+        "deskewed": deskewed,
         "failures": failures[:20],
         "failure_count": len(failures),
     }

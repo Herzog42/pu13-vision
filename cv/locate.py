@@ -6,6 +6,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from cv.deskew import estimate_skew, rotate
 from cv.io_utils import imread
 
 PANEL_SIZE = (779, 323)
@@ -21,6 +22,8 @@ class PanelLocation:
     ok: bool = False
     corners: np.ndarray | None = None
     notes: dict = field(default_factory=dict)
+    deskewed: bool = False
+    skew_angle: float = 0.0
 
 
 class PanelLocator:
@@ -42,6 +45,32 @@ class PanelLocator:
         return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
     def locate(self, frame: np.ndarray, min_inliers: int = 18, ratio: float = 0.78) -> PanelLocation:
+        primary = self._locate_raw(frame, min_inliers, ratio)
+        if primary.ok:
+            return primary
+
+        angle, lines = estimate_skew(frame)
+        primary.notes["skew_angle"] = round(angle, 2)
+        primary.notes["skew_lines"] = lines
+        if lines < 6 or abs(angle) < 1.0:
+            return primary
+
+        rotated, matrix = rotate(frame, angle)
+        retry = self._locate_raw(rotated, min_inliers, ratio)
+        retry.notes.update({"skew_angle": round(angle, 2), "skew_lines": lines, "deskew_retry": True})
+        if not retry.ok or retry.homography is None:
+            primary.notes["deskew_retry"] = "failed"
+            return primary
+
+        # H переводит повёрнутый кадр в эталон. Умножение на матрицу поворота
+        # возвращает гомографию в координаты исходного кадра.
+        retry.homography = retry.homography @ matrix
+        retry.corners = self._panel_corners(retry.homography)
+        retry.deskewed = True
+        retry.skew_angle = round(angle, 2)
+        return retry
+
+    def _locate_raw(self, frame: np.ndarray, min_inliers: int, ratio: float) -> PanelLocation:
         gray = self._gray(frame)
         keypoints, descriptors = self.orb.detectAndCompute(gray, None)
         if descriptors is None or len(descriptors) < 8:
@@ -66,10 +95,7 @@ class PanelLocator:
 
         inliers = int(mask.sum()) if mask is not None else 0
         confidence = min(1.0, inliers / max(1, len(good)) * 0.6 + min(inliers, 60) / 60 * 0.4)
-        corners = cv2.perspectiveTransform(
-            np.float32([[0, 0], [PANEL_SIZE[0], 0], [PANEL_SIZE[0], PANEL_SIZE[1]], [0, PANEL_SIZE[1]]]).reshape(-1, 1, 2),
-            homography,
-        ).reshape(-1, 2)
+        corners = self._panel_corners(homography)
         return PanelLocation(
             homography=homography,
             inliers=inliers,
@@ -79,6 +105,14 @@ class PanelLocator:
             corners=corners,
             notes={"ratio": ratio},
         )
+
+    @staticmethod
+    def _panel_corners(homography: np.ndarray) -> np.ndarray:
+        inverse = np.linalg.inv(homography)
+        return cv2.perspectiveTransform(
+            np.float32([[0, 0], [PANEL_SIZE[0], 0], [PANEL_SIZE[0], PANEL_SIZE[1]], [0, PANEL_SIZE[1]]]).reshape(-1, 1, 2),
+            inverse,
+        ).reshape(-1, 2)
 
     def warp_panel(self, frame: np.ndarray, homography: np.ndarray) -> np.ndarray:
         return cv2.warpPerspective(frame, homography, PANEL_SIZE, flags=cv2.INTER_LINEAR)

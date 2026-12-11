@@ -58,6 +58,8 @@ def main() -> None:
         "inliers": result.inliers,
         "matches": result.matches,
         "confidence": round(result.confidence, 3),
+        "deskewed": result.deskewed,
+        "skew_angle": result.skew_angle,
     }
     if result.homography is not None:
         width, height = (int(v) for v in args.display_size.lower().split("x"))

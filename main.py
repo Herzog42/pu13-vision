@@ -104,6 +104,7 @@ def evaluate() -> int:
         print(f"Ошибка углов: {summary['corner_error_px_mean']} px в среднем, "
               f"{summary['corner_error_px_p95']} px на 95-м процентиле")
         print(f"Время кадра: {summary['time_ms_mean']} мс")
+        print(f"Поворот перед повторным поиском: {summary.get('deskewed', 0)} кадров")
     return code
 
 
